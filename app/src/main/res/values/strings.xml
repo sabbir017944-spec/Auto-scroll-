@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Gesture Scroll BD</string>
+    <string name="accessibility_description">Runs a swipe gesture only when you explicitly start it in Gesture Scroll BD.</string>
+</resources>
