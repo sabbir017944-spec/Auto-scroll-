@@ -1,13 +1,21 @@
 # Gesture Scroll BD
 
-Android starter project for a front-camera, upward-hand-motion video scroller.
+Android app prototype using the front camera and MediaPipe Hand Landmarker to detect upward palm movement and send a swipe through Android Accessibility Service.
 
-## Current status
-- Android Gradle project structure added.
-- Accessibility service scaffold added for a user-authorized swipe gesture.
-- Front-camera permission flow added.
-- GitHub Actions workflow added to build and upload a debug APK.
-- **Hand landmark detection and automatic trigger are not implemented yet.** The current APK is only a starter shell, not the finished gesture-scrolling app.
+## Gesture behavior
+- Front camera, one hand.
+- Upward palm movement triggers a swipe up.
+- Downward movement never triggers a swipe; it only resets the movement reference.
+- 1.4 second cooldown prevents repeated swipes.
+- Camera starts only after the user taps Start; a persistent notification contains Stop.
+- Accessibility permission is required.
 
-## Build
-Open the repository's Actions tab and run **Build Android APK**, or push to `main`. Download the `GestureScrollBD-debug-apk` artifact from the completed workflow run.
+## Build APK on GitHub
+1. Open the Actions tab.
+2. Select **Build Android APK** and choose **Run workflow**, or push a commit to main.
+3. Wait for the workflow to complete.
+4. Download **GestureScrollBD-debug-apk** from Artifacts.
+5. Extract the artifact ZIP on Android and install the APK.
+
+## Notes
+Initial implementation; test on a real device. Android vendor battery restrictions may affect background camera operation. Start the camera service while the app is visible, then switch to TikTok. Android displays a camera privacy indicator while the camera is active.
